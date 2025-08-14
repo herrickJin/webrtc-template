@@ -1,0 +1,36 @@
+{
+  "name": "webrtc-template",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "description": "WebRTC 测试界面 - 基于 Vite + TypeScript",
+  "scripts": {
+    "dev": "vite",
+    "dev:https": "node generate-cert.js && vite",
+    "build": "tsc && vite build",
+    "preview": "vite preview",
+    "preview:https": "node generate-cert.js && vite preview",
+    "generate-cert": "node generate-cert.js",
+    "server": "node generate-cert.js && node signaling-server.js",
+    "server:http": "node signaling-server.js",
+    "server:alt": "PORT=9000 HTTPS_PORT=9443 node generate-cert.js && node signaling-server.js",
+    "server:http:alt": "PORT=9000 node signaling-server.js",
+    "dev:all": "concurrently \"npm run server\" \"npm run dev:https\"",
+    "dev:all:alt": "concurrently \"npm run server:alt\" \"npm run dev:https\""
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.0",
+    "terser": "^5.43.1",
+    "typescript": "~5.8.3",
+    "vite": "^7.1.2",
+    "ws": "^8.18.3"
+  },
+  "keywords": [
+    "webrtc",
+    "video",
+    "chat",
+    "typescript",
+    "vite"
+  ],
+  "author": ""
+}
